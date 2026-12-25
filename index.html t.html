@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SpareLink AI — Industrial Spare Parts Marketplace</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div>◈ SPARELINK / 02</div>
+      <div class="nav-right">
+        <span id="role-badge">● DEMO WORKSPACE · BUYER</span>
+      </div>
+    </nav>
+    <small>JUNCTION 2027 • PROBLEM 02 • INDUSTRIAL SPARE PARTS NETWORK</small>
+    <h1>Can't Find a Spare Part? We've Got You Connected.</h1>
+    <p>Find, compare and source industrial spare parts from suppliers and factories across India.</p>
+    <div class="hero-actions">
+      <a href="#finder" class="btn-primary">Find a spare part →</a>
+      <a href="#emergency" class="btn-emergency">🚨 Emergency Spare Part Search</a>
+      <a href="#factory" class="btn-primary btn-secondary">🏭 Factory Marketplace</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      <span>Demo workspace · Sample suppliers, factory surplus, and simulated delivery. Clearly marked demo data; no real orders are sent.</span>
+      <span id="notif-pill" class="badge verified">0 Notifications</span>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+
+    <div class="tabs">
+      <a href="#finder">Find parts</a>
+      <a href="#compare">Compare Suppliers</a>
+      <a href="#factory">Factory Marketplace</a>
+      <a href="#emergency" class="tab-emergency">🚨 Emergency Finder</a>
+      <a href="#tracking">Track requests</a>
+      <a href="#inventory">Supplier inventory</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#savings">Savings</a>
+    </div>
+
+    <!-- 01 / SMART SEARCH & ALTERNATE PART SUGGESTIONS -->
+    <section id="finder">
+      <div class="eyebrow">01 / SMART PROCUREMENT</div>
+      <h2>Find the right part, faster.</h2>
+      <p>Search by part name, part number, model, manufacturer, or category. If a part is unavailable, SPARELINK automatically suggests <b>verified compatible alternative parts</b>.</p>
+
+      <div class="search-row">
+        <input id="q" value="6205" placeholder="Part name, model, or part number (e.g. 6205, SKF, Sensor, 9999)">
+        <input id="qty" type="number" min="1" value="1" aria-label="Quantity">
+        <select id="sort" aria-label="Sort results">
+          <option value="eta">Fastest delivery</option>
+          <option value="price">Lowest price</option>
+          <option value="rating">Highest rated</option>
+          <option value="stock">Most stock</option>
+        </select>
+        <select id="condFilter" aria-label="Condition filter">
+          <option value="all">All conditions</option>
+          <option value="New">New</option>
+          <option value="Unused Surplus">Unused Surplus</option>
+          <option value="Refurbished">Refurbished</option>
+        </select>
+        <button onclick="search()">Find available parts</button>
+      </div>
+
+      <div aria-label="Quick searches" style="margin-top:8px">
+        <button class="chip" onclick="quick('6205')">6205 Bearing</button>
+        <button class="chip" onclick="quick('Sensor')">Proximity Sensor</button>
+        <button class="chip" onclick="quick('V belt')">V belt A42</button>
+        <button class="chip" onclick="quick('Valve')">Solenoid Valve</button>
+        <button class="chip" onclick="quick('Servo Drive')">Servo Drive (Out of Stock Test)</button>
+      </div>
+
+      <p id="matchcount" aria-live="polite"></p>
+      <div id="results" class="cards-grid"></div>
+      <div id="alternate-box"></div>
+    </section>
+
+    <!-- 02 / SUPPLIER & PRICE COMPARISON -->
+    <section id="compare">
+      <div class="eyebrow">02 / SUPPLIER & PRICE COMPARISON</div>
+      <h2>Compare Suppliers Side by Side</h2>
+      <p>Compare total landed cost (unit price × quantity + delivery), delivery time, ratings, warranty, and emergency readiness.</p>
+
+      <div class="search-row" style="margin-bottom:10px">
+        <select id="cmpFilter" onchange="renderComparison()">
+          <option value="impact">⚡ Lowest Downtime-Adjusted Impact</option>
+          <option value="best">Best Overall Match</option>
+          <option value="price">Lowest Price</option>
+          <option value="eta">Fastest Delivery</option>
+          <option value="rating">Highest Rated</option>
+          <option value="stock">Available Stock Only</option>
+          <option value="emergency">Emergency-Ready Suppliers</option>
+        </select>
+      </div>
+
+      <div id="price-summary" class="price-summary"></div>
+      <div id="compare-table" class="table-wrap"></div>
+    </section>
+
+    <!-- 03 / FACTORY-TO-FACTORY MARKETPLACE -->
+    <section id="factory">
+      <div class="eyebrow">03 / FACTORY-TO-FACTORY MARKETPLACE</div>
+      <h2>Buy & Sell Unused Factory Surplus</h2>
+      <p>Factory A needs a part. Factory B has unused surplus inventory. Connect directly, negotiate price, or request pickup.</p>
+
+      <div class="cards-grid" id="factory-listings"></div>
+      <div id="gate-pass-box"></div>
+
+      <article style="margin-top:18px">
+        <div class="eyebrow">LIST SURPLUS SPARE PART</div>
+        <h3>List a Spare Part from Your Factory</h3>
+        <form id="factory-form">
+          <div class="grid">
+            <input name="factoryName" placeholder="Factory Name" required>
+            <input name="part" placeholder="Spare Part Name" required>
+            <input name="partNo" placeholder="Part Number" required>
+            <input name="manufacturer" placeholder="Manufacturer / Brand" required>
+            <input name="model" placeholder="Model Number" required>
+            <input name="stock" type="number" min="1" placeholder="Quantity" required>
+            <input name="price" type="number" min="1" placeholder="Selling Price (₹)" required>
+            <select name="condition">
+              <option value="Unused Surplus">Unused Surplus</option>
+              <option value="New">New (Sealed)</option>
+              <option value="Refurbished">Refurbished</option>
+            </select>
+            <input name="area" placeholder="Location (e.g. Chakan MIDC, Pune)" required>
+            <select name="deliveryOption">
+              <option value="Pickup & Courier">Pickup & Courier</option>
+              <option value="Factory Pickup Only">Factory Pickup Only</option>
+              <option value="Same-Day Dispatch">Same-Day Dispatch</option>
+            </select>
+          </div>
+          <button type="submit">List Surplus Part</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- 04 / EMERGENCY SPARE PART FINDER -->
+    <section id="emergency" class="emergency-section">
+      <div class="eyebrow emergency">04 / 11 PM SUNDAY EMERGENCY FINDER</div>
+      <h2>🚨 Emergency Spare Part Finder</h2>
+      <p>Machine stopped outside business hours? Broadcast an urgent request to emergency-ready suppliers, nearby factories with surplus, and check compatible alternatives. Availability is shown honestly—not all sellers operate 24/7.</p>
+
+      <div class="cards-grid" id="emergency-sellers" style="margin-bottom:16px"></div>
+
+      <article>
+        <div class="eyebrow emergency">BROADCAST EMERGENCY REQUEST</div>
+        <form id="emergency-form">
+          <div class="grid">
+            <input name="partName" placeholder="Spare Part Name *" required>
+            <input name="partNumber" placeholder="Part Number" required>
+            <input name="qty" type="number" min="1" value="1" placeholder="Required Quantity *" required>
+            <input name="machineModel" placeholder="Machine Model (e.g. CNC Fanuc 0i)" required>
+            <input name="location" placeholder="Factory Location *" required>
+            <select name="urgency">
+              <option value="Critical - Line Stopped">Critical - Line Stopped</option>
+              <option value="High - Within 4 Hours">High - Within 4 Hours</option>
+              <option value="Standard - Within 24 Hours">Standard - Within 24 Hours</option>
+            </select>
+            <input name="deliveryTime" placeholder="Required Delivery Time (e.g. 2 hours)" required>
+          </div>
+          <textarea name="description" placeholder="Additional description, shaft size, voltage, or mounting notes..."></textarea>
+          <button type="submit" class="emergency-btn">🚨 Broadcast Emergency Request</button>
+        </form>
+      </article>
+
+      <div id="emergency-requests-list" style="margin-top:14px"></div>
+    </section>
+
+    <!-- 05 / OPERATIONS & ORDER TRACKING -->
+    <section id="tracking">
+      <div class="eyebrow">05 / OPERATIONS & ORDER TRACKING</div>
+      <h2>Request & Delivery Tracker</h2>
+      <p>Track requests from submission through seller acceptance, dispatch, transit, and completion.</p>
+      <div id="orders"></div>
+    </section>
+
+    <!-- 06 / SUPPLIER INVENTORY -->
+    <section id="inventory">
+      <div class="eyebrow">06 / SUPPLY NETWORK</div>
+      <h2>Add Supplier Inventory</h2>
+      <form id="f">
+        <div class="grid">
+          <input name="part" placeholder="Part name and model" required>
+          <input name="supplier" placeholder="Supplier name" required>
+          <input name="area" placeholder="Industrial area" required>
+          <input name="stock" type="number" min="0" placeholder="Stock" required>
+          <input name="price" type="number" min="0" placeholder="Price ₹" required>
+          <input name="eta" type="number" min="1" placeholder="Estimated minutes" required>
+        </div>
+        <button>Add inventory</button>
+      </form>
+    </section>
+
+    <!-- 07 / ROLE-BASED DASHBOARDS -->
+    <section id="dashboards">
+      <div class="eyebrow">07 / ROLE-BASED WORKSPACE</div>
+      <h2>Buyer, Supplier, Factory & Admin Dashboards</h2>
+      <div class="role-tabs">
+        <button class="ghost-btn active-role" onclick="setRole('Buyer', this)">Buyer Dashboard</button>
+        <button class="ghost-btn" onclick="setRole('Supplier', this)">Supplier Dashboard</button>
+        <button class="ghost-btn" onclick="setRole('Factory', this)">Factory Seller Dashboard</button>
+        <button class="ghost-btn" onclick="setRole('Admin', this)">Admin Dashboard</button>
+      </div>
+      <div id="dashboard-content"></div>
+    </section>
+
+    <!-- 08 / POPULAR CATEGORIES & HOW IT WORKS -->
+    <section id="categories">
+      <div class="eyebrow">08 / INDUSTRIAL ECOSYSTEM</div>
+      <h2>Popular Categories & How SPARELINK Works</h2>
+      <div class="cards-grid">
+        <article>
+          <h3>Bearings & Power Transmission</h3>
+          <p>Deep groove ball bearings (6205, 6308), V-belts, couplings, and gearboxes.</p>
+          <button class="chip" onclick="quick('6205')">Browse Bearings</button>
+        </article>
+        <article>
+          <h3>Sensors & Automation</h3>
+          <p>Inductive proximity sensors, PLCs, servo drives, and encoders.</p>
+          <button class="chip" onclick="quick('Sensor')">Browse Sensors</button>
+        </article>
+        <article>
+          <h3>Hydraulics & Pneumatics</h3>
+          <p>24V solenoid valves, pneumatic cylinders, seals, and pressure gauges.</p>
+          <button class="chip" onclick="quick('Valve')">Browse Valves</button>
+        </article>
+      </div>
+      <div class="steps" style="margin-top:16px">
+        <span class="active">1. Search Part or Model</span>
+        <span class="active">2. Compare Suppliers & Surplus</span>
+        <span class="active">3. Check Alternates if Out of Stock</span>
+        <span class="active">4. Request / Emergency Broadcast</span>
+      </div>
+    </section>
+
+    <!-- 09 / BUSINESS IMPACT -->
+    <section id="savings">
+      <div class="eyebrow">09 / BUSINESS IMPACT</div>
+      <h2>Downtime impact estimator</h2>
+      <div class="grid">
+        <label>Loss per hour (₹) <input id="rate" type="number" min="0" value="15000"></label>
+        <label>Usual wait (hours) <input id="old" type="number" min="0" value="24"></label>
+        <label>New wait (hours) <input id="newwait" type="number" min="0" value="1"></label>
+      </div>
+      <button onclick="calc()">Estimate savings</button>
+      <p id="impact"></p>
+    </section>
+
+    <footer>
+      <span>SPARELINK AI · Find It. Compare It. Source It. Keep Production Moving.</span>
+      <button id="reset">Reset demo</button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
